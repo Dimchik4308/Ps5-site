@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PS5 — PlayStation 5 | Офіційна сторінка</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:     #05070f;
+      --bg-dark:     #0a0d1a;
+      --bg-card:     #0f1525;
+      --bg-card2:    #121828;
+      --accent-blue: #00a8ff;
+      --accent-cyan: #00e5ff;
+      --accent-white:#e8f4ff;
+      --text-main:   #ccd9ee;
+      --text-muted:  #6b7fa3;
+      --border:      rgba(0,168,255,.18);
+      --glow-blue:   0 0 32px rgba(0,168,255,.35);
+      --glow-strong: 0 0 60px rgba(0,168,255,.5);
+      --nav-h:       64px;
+      --r:           12px;
+      --font-head:   'Rajdhani', sans-serif;
+      --font-body:   'Exo 2', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: var(--accent-blue); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-cyan); }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(5,7,15,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 26px; font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--accent-blue); }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 15px; font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .nav-icon {
+      font-size: 14px; font-family: var(--font-head); font-weight: 600;
+      letter-spacing: .5px; color: var(--text-muted);
+      cursor: pointer; transition: color .2s;
+    }
+    .nav-icon:hover { color: var(--accent-blue); }
+
+    .btn-nav {
+      padding: 9px 22px;
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 6px;
+      font-family: var(--font-head); font-size: 14px; font-weight: 700;
+      letter-spacing: 1px; color: var(--accent-blue);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .btn-nav:hover { background: var(--accent-blue); color: #000; box-shadow: var(--glow-blue); }
+
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { width: 24px; height: 2px; background: var(--accent-blue); border-radius: 2px; transition: .3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: calc(var(--nav-h) + 60px) 20px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,80,200,.35) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,168,255,.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 70%, rgba(0,229,255,.1) 0%, transparent 60%),
+        var(--bg-deep);
+      z-index: 0;
+    }
+
+    /* Grid lines */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,168,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,168,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1px solid var(--accent-blue);
+      border-radius: 20px;
+      font-family: var(--font-head); font-size: 12px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 10vw, 110px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: #fff;
+      text-shadow: 0 0 80px rgba(0,168,255,.4);
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent-blue); }
+
+    .hero-sub {
+      margin: 24px auto 0;
+      max-width: 560px;
+      font-size: 18px; font-weight: 300;
+      color: var(--text-muted);
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .hero-cta {
+      display: flex; justify-content: center; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+      margin-top: 44px;
+      animation: fadeUp .8s .45s ease both;
+    }
+
+    .btn-primary {
+      padding: 15px 38px;
+      background: var(--accent-blue);
+      color: #000;
+      font-family: var(--font-head); font-size: 15px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: none; border-radius: var(--r);
+      cursor: pointer;
+      box-shadow: var(--glow-blue);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow-strong); }
+
+    .btn-ghost {
+      padding: 14px 36px;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-head); font-size: 15px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: 1.5px solid rgba(255,255,255,.25);
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    .hero-console {
+      margin: 60px auto 0;
+      max-width: 700px;
+      position: relative;
+      animation: fadeUp .8s .6s ease both;
+    }
+    .hero-console img {
+      width: 100%;
+      filter: drop-shadow(0 20px 80px rgba(0,100,255,.6));
+    }
+    .hero-console::before {
+      content: '';
+      position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+      width: 70%; height: 60px;
+      background: radial-gradient(ellipse, rgba(0,168,255,.35) 0%, transparent 70%);
+      filter: blur(10px);
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .section-label {
+      font-family: var(--font-head); font-size: 12px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--accent-blue); margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.1;
+      color: #fff;
+    }
+    .section-title em { font-style: normal; color: var(--accent-blue); }
+
+    .section-desc {
+      margin-top: 16px;
+      max-width: 560px;
+      font-size: 16px; color: var(--text-muted);
+    }
+
+    /* ─── WHY PS5 ─── */
+    .why {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%);
+    }
+
+    .why-header { text-align: center; margin-bottom: 64px; }
+    .why-header .section-desc { margin: 16px auto 0; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: var(--glow-blue); }
+
+    .why-card-img {
+      height: 200px;
+      background: var(--bg-deep);
+      overflow: hidden;
+      position: relative;
+    }
+    .why-card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--bg-card));
+    }
+    .why-card-img .icon-big {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+
+    .why-card-body { padding: 28px; }
+
+    .why-card h3 {
+      font-family: var(--font-head); font-size: 22px; font-weight: 700;
+      color: #fff; margin-bottom: 10px;
+    }
+    .why-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── SPECS ─── */
+    .specs {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+
+    .specs-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .specs-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .specs-circle {
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .specs-circle::before {
+      content: '';
+      position: absolute; inset: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,168,255,.1);
+    }
+    .specs-circle-inner {
+      font-family: var(--font-head);
+      font-size: 96px; font-weight: 700;
+      color: var(--accent-blue);
+      text-shadow: var(--glow-strong);
+      line-height: 1;
+      text-align: center;
+    }
+    .specs-circle-inner small {
+      display: block; font-size: 20px; color: var(--text-muted); font-weight: 400;
+    }
+
+    /* Orbiting dots */
+    .orbit-dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 10px var(--accent-blue);
+    }
+    .orbit-dot:nth-child(1) { top: -4px; left: 50%; transform: translateX(-50%); }
+    .orbit-dot:nth-child(2) { bottom: 20px; right: 20px; background: var(--accent-cyan); }
+    .orbit-dot:nth-child(3) { top: 50%; left: -4px; transform: translateY(-50%); }
+
+    .specs-list { display: grid; gap: 20px; }
+
+    .spec-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 20px;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .spec-item:hover { border-color: var(--accent-blue); box-shadow: 0 0 20px rgba(0,168,255,.1); }
+
+    .spec-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(0,168,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .spec-info h4 {
+      font-family: var(--font-head); font-size: 15px; font-weight: 700;
+      color: var(--accent-blue); margin-bottom: 2px;
+    }
+    .spec-info p { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── GAMES ─── */
+    .games {
+      padding: 100px 0;
+      background: var(--bg-deep);
+    }
+
+    .games-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .game-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .game-card:hover { transform: scale(1.03); box-shadow: var(--glow-blue); }
+
+    .game-card-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform .4s;
+    }
+    .game-card:hover .game-card-bg { transform: scale(1.08); }
+
+    .game-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,7,15,.95) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .game-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(0,168,255,.2);
+      border: 1px solid rgba(0,168,255,.3);
+      font-family: var(--font-head); font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .game-card h3 {
+      font-family: var(--font-head); font-size: 18px; font-weight: 700;
+      color: #fff; line-height: 1.2;
+    }
+    .game-card p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Game backgrounds */
+    .g1 { background: linear-gradient(135deg,#1a0030,#0d1f3c); }
+    .g2 { background: linear-gradient(135deg,#0d2818,#0a1530); }
+    .g3 { background: linear-gradient(135deg,#2a0a0a,#1a0a28); }
+    .g4 { background: linear-gradient(135deg,#0a1a2a,#051020); }
+    .g5 { background: linear-gradient(135deg,#1a1200,#0a1a1a); }
+    .g6 { background: linear-gradient(135deg,#200a00,#0d1828); }
+    .g7 { background: linear-gradient(135deg,#001828,#0a0a20); }
+    .g8 { background: linear-gradient(135deg,#180010,#0a1a28); }
+
+    .game-icon {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%);
+      font-size: 64px; opacity: .3;
+    }
+
+    /* ─── CONTROLLER ─── */
+    .controller {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+      overflow: hidden;
+    }
+
+    .controller-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .controller-visual {
+      text-align: center;
+      position: relative;
+    }
+    .controller-visual .console-emoji {
+      font-size: 180px;
+      line-height: 1;
+      filter: drop-shadow(0 0 60px rgba(0,168,255,.5));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-16px); }
+    }
+
+    .feature-list { display: grid; gap: 16px; }
+
+    .feature-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px;
+      background: rgba(0,168,255,.04);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      transition: background .25s, border-color .25s;
+    }
+    .feature-item:hover { background: rgba(0,168,255,.08); border-color: var(--accent-blue); }
+
+    .feature-num {
+      font-family: var(--font-head); font-size: 28px; font-weight: 700;
+      color: var(--accent-blue); opacity: .3; line-height: 1; flex-shrink: 0;
+    }
+
+    .feature-item h4 {
+      font-family: var(--font-head); font-size: 17px; font-weight: 700;
+      color: #fff; margin-bottom: 4px;
+    }
+    .feature-item p { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── PERFORMANCE ─── */
+    .performance {
+      padding: 100px 0;
+      background: var(--bg-deep);
+    }
+
+    .perf-header { text-align: center; margin-bottom: 64px; }
+    .perf-header .section-desc { margin: 16px auto 0; }
+
+    .perf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .perf-card {
+      background: var(--bg-card);
+      padding: 44px 28px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: background .25s, transform .25s;
+      cursor: default;
+    }
+    .perf-card:first-child { border-radius: 16px 0 0 16px; }
+    .perf-card:last-child  { border-radius: 0 16px 16px 0; }
+    .perf-card:hover { background: var(--bg-card2); transform: translateY(-4px); }
+
+    .perf-num {
+      font-family: var(--font-head); font-size: 52px; font-weight: 700;
+      color: var(--accent-blue); line-height: 1;
+      text-shadow: var(--glow-blue);
+    }
+    .perf-unit { font-size: 22px; color: var(--accent-cyan); }
+    .perf-label { font-size: 13px; color: var(--text-muted); margin-top: 8px; letter-spacing: .5px; }
+
+    /* ─── EDITIONS ─── */
+    .editions {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+
+    .editions-header { text-align: center; margin-bottom: 64px; }
+
+    .editions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .edition-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .edition-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+
+    .edition-card.featured {
+      border-color: var(--accent-blue);
+      box-shadow: var(--glow-blue);
+    }
+
+    .edition-badge {
+      position: absolute; top: 16px; right: 16px;
+      padding: 5px 14px;
+      background: var(--accent-blue);
+      color: #000;
+      font-family: var(--font-head); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border-radius: 20px;
+    }
+
+    .edition-visual {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 100px;
+      background: linear-gradient(135deg, var(--bg-deep), var(--bg-card2));
+    }
+
+    .edition-body { padding: 28px; }
+
+    .edition-body h3 {
+      font-family: var(--font-head); font-size: 24px; font-weight: 700;
+      color: #fff; margin-bottom: 6px;
+    }
+    .edition-body .price {
+      font-family: var(--font-head); font-size: 32px; font-weight: 700;
+      color: var(--accent-blue); margin: 12px 0;
+    }
+    .edition-body .price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+
+    .edition-features { list-style: none; margin: 16px 0 24px; display: grid; gap: 8px; }
+    .edition-features li {
+      font-size: 13px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .edition-features li::before {
+      content: '✓';
+      color: var(--accent-blue); font-weight: 700; flex-shrink: 0;
+    }
+
+    .btn-edition {
+      width: 100%;
+      padding: 13px;
+      font-family: var(--font-head); font-size: 14px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      border-radius: var(--r); cursor: pointer;
+      transition: .2s;
+    }
+    .btn-edition.primary {
+      background: var(--accent-blue); color: #000; border: none;
+      box-shadow: var(--glow-blue);
+    }
+    .btn-edition.primary:hover { background: var(--accent-cyan); }
+    .btn-edition.outline {
+      background: transparent; color: var(--accent-blue);
+      border: 1.5px solid var(--accent-blue);
+    }
+    .btn-edition.outline:hover { background: rgba(0,168,255,.1); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--bg-deep);
+    }
+
+    .testimonials-header { text-align: center; margin-bottom: 64px; }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color .25s;
+    }
+    .test-card:hover { border-color: rgba(0,168,255,.4); }
+
+    .stars { color: #ffd700; font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+
+    .test-text {
+      font-size: 15px; color: var(--text-main); line-height: 1.7;
+      font-style: italic; margin-bottom: 24px;
+    }
+
+    .test-author { display: flex; align-items: center; gap: 14px; }
+
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 18px; font-weight: 700;
+      color: #000; flex-shrink: 0;
+    }
+
+    .test-author-info strong {
+      display: block; font-family: var(--font-head); font-size: 15px;
+      font-weight: 700; color: #fff;
+    }
+    .test-author-info span { font-size: 12px; color: var(--text-muted); }
+
+    /* ─── FAQ ─── */
+    .faq {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+
+    .faq-header { text-align: center; margin-bottom: 64px; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      font-family: var(--font-head); font-size: 16px; font-weight: 600;
+      color: #fff;
+      user-select: none;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: rgba(0,168,255,.05); }
+
+    .faq-q .arrow {
+      font-size: 20px; color: var(--accent-blue);
+      transition: transform .3s;
+    }
+
+    .faq-item.open .faq-q .arrow { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      font-size: 14px; color: var(--text-muted);
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      padding: 100px 0;
+      background: var(--bg-deep);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,100,255,.25) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700; color: #fff;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .cta-banner p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; position: relative; }
+
+    .cta-btn-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { font-size: 28px; margin-bottom: 14px; }
+    .footer-brand p { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 260px; }
+
+    .footer-col h4 {
+      font-family: var(--font-head); font-size: 14px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent-blue); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; }
+    .footer-col li a {
+      font-size: 13px; color: var(--text-muted);
+      transition: color .2s;
+    }
+    .footer-col li a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text-muted); }
+
+    .social-links { display: flex; gap: 14px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: border-color .2s, background .2s;
+    }
+    .social-link:hover { border-color: var(--accent-blue); background: rgba(0,168,255,.1); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── MOBILE MENU ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: rgba(5,7,15,.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+      padding: 24px 24px 32px;
+      flex-direction: column; gap: 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head); font-size: 20px; font-weight: 600;
+      color: var(--text-main);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color .2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--accent-blue); }
+
+    /* ════════════════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ════════════════════════════════════ */
+
+    /* ── 1440px ── */
+    @media (max-width: 1440px) {
+      .section-inner { max-width: 1100px; }
+    }
+
+    /* ── 1024px ── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 24px; }
+
+      .nav-links { display: none; }
+      .burger { display: flex; }
+
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+      .perf-grid { grid-template-columns: repeat(2, 1fr); }
+      .perf-card:first-child { border-radius: 16px 0 0 0; }
+      .perf-card:last-child  { border-radius: 0 0 16px 0; }
+      .perf-card:nth-child(2){ border-radius: 0 16px 0 0; }
+      .perf-card:nth-child(3){ border-radius: 0 0 0 16px; }
+
+      .specs-layout { grid-template-columns: 1fr; }
+      .specs-visual { order: -1; margin-bottom: 40px; }
+
+      .controller-layout { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .controller-visual .console-emoji { font-size: 140px; }
+
+      .editions-grid { grid-template-columns: 1fr 1fr; }
+      .editions-grid .edition-card:last-child { grid-column: 1/-1; max-width: 360px; margin: 0 auto; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .test-grid { grid-template-columns: 1fr 1fr; }
+      .test-grid .test-card:last-child { grid-column: 1/-1; }
+    }
+
+    /* ── 768px ── */
+    @media (max-width: 768px) {
+      :root { --nav-h: 56px; }
+
+      .hero h1 { font-size: 48px; }
+      .hero-sub { font-size: 16px; }
+
+      .why-grid { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .specs-circle { width: 280px; height: 280px; }
+      .specs-circle-inner { font-size: 72px; }
+
+      .perf-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .editions-grid { grid-template-columns: 1fr; }
+      .editions-grid .edition-card:last-child { grid-column: auto; max-width: 100%; }
+
+      .test-grid { grid-template-columns: 1fr; }
+      .test-grid .test-card:last-child { grid-column: auto; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .games-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    /* ── 390px ── */
+    @media (max-width: 390px) {
+      :root { --nav-h: 52px; }
+
+      nav { padding: 0 16px; }
+      .section-inner { padding: 0 16px; }
+
+      .hero h1 { font-size: 38px; letter-spacing: 0; }
+      .hero-sub { font-size: 14px; }
+      .hero-cta { gap: 12px; }
+      .btn-primary, .btn-ghost { padding: 12px 24px; font-size: 13px; }
+
+      .why { padding: 64px 0; }
+      .specs { padding: 64px 0; }
+      .games { padding: 64px 0; }
+      .controller { padding: 64px 0; }
+      .performance { padding: 64px 0; }
+      .editions { padding: 64px 0; }
+      .testimonials { padding: 64px 0; }
+      .faq { padding: 64px 0; }
+      .cta-banner { padding: 64px 0; }
+
+      .games-grid { grid-template-columns: 1fr; }
+      .perf-grid { grid-template-columns: 1fr; }
+      .perf-card:first-child { border-radius: 16px 16px 0 0; }
+      .perf-card:last-child  { border-radius: 0 0 16px 16px; }
+      .perf-card:nth-child(2){ border-radius: 0; }
+      .perf-card:nth-child(3){ border-radius: 0; }
+
+      .specs-circle { width: 220px; height: 220px; }
+      .specs-circle-inner { font-size: 56px; }
+
+      .controller-visual .console-emoji { font-size: 100px; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-brand p { max-width: 100%; }
+
+      .section-title { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="nav-logo"><span>PS</span>5</div>
+    <div class="nav-links">
+      <a href="#why">Переваги</a>
+      <a href="#specs">Характеристики</a>
+      <a href="#games">Ігри</a>
+      <a href="#editions">Версії</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-icon">🔍 Пошук</span>
+      <span class="nav-icon">🛒 Кошик</span>
+      <button class="btn-nav">Купити</button>
+    </div>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#why" onclick="toggleMenu()">Переваги</a>
+    <a href="#specs" onclick="toggleMenu()">Характеристики</a>
+    <a href="#games" onclick="toggleMenu()">Ігри</a>
+    <a href="#editions" onclick="toggleMenu()">Версії</a>
+    <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    <a href="#" onclick="toggleMenu()">Купити зараз</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Нове покоління ігор</div>
+      <h1>Play<em>Station</em><br/>5</h1>
+      <p class="hero-sub">Відчуй майбутнє гейміngу вже сьогодні. Неймовірна швидкість, вражаюча графіка та повне занурення у світ гри.</p>
+      <div class="hero-cta">
+        <button class="btn-primary">Купити зараз</button>
+        <button class="btn-ghost">Детальніше</button>
+      </div>
+      <div class="hero-console">
+        <div style="font-size:clamp(120px,20vw,220px);line-height:1;filter:drop-shadow(0 20px 80px rgba(0,100,255,.7))">🎮</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY PS5 ─── -->
+  <section class="why" id="why">
+    <div class="section-inner">
+      <div class="why-header reveal">
+        <div class="section-label">Чому саме PS5</div>
+        <h2 class="section-title">Революція у кожній деталі</h2>
+        <p class="section-desc">PlayStation 5 — це не просто консоль. Це новий рівень ігрового досвіду, що змінює все, що ви знали про гейміng.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">🔷</div>
+          </div>
+          <div class="why-card-body">
+            <h3>Компактність</h3>
+            <p>Тонкий та витончений дизайн консолі дозволяє їй ідеально вписатися в будь-який сучасний простір. Новий slim-дизайн на 30% менший за попередника.</p>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">💾</div>
+          </div>
+          <div class="why-card-body">
+            <h3>Більше пам'яті</h3>
+            <p>Збільшений об'єм накопичувача на 825 ГБ забезпечує вдосталь місця для встановлення вашої колекції улюблених ігор та медіаконтенту.</p>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">🔊</div>
+          </div>
+          <div class="why-card-body">
+            <h3>3D звук</h3>
+            <p>Пориньте у тривимірний звуковий простір, де звук оточує вас з усіх боків, створюючи ефект повної присутності завдяки технології Tempest 3D AudioTech.</p>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">⚡</div>
+          </div>
+          <div class="why-card-body">
+            <h3>Блискавична швидкість</h3>
+            <p>SSD-накопичувач нового покоління завантажує ігри за лічені секунди. Завантажуйте великі світи практично миттєво і більше не чекайте годинами.</p>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">🖥️</div>
+          </div>
+          <div class="why-card-body">
+            <h3>4K і 120fps</h3>
+            <p>Насолоджуйтесь приголомшливою чіткістю зображення у 4K HDR з підтримкою до 120 кадрів за секунду для найплавніших ігрових сесій.</p>
+          </div>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-card-img">
+            <div class="icon-big">🌐</div>
+          </div>
+          <div class="why-card-body">
+            <h3>PlayStation Network</h3>
+            <p>Доступ до PSN відкриває сотні безкоштовних ігор на місяць, ексклюзивних знижок до 70% та онлайн-мультиплеєру зі спільнотою мільйонів гравців.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPECS ─── -->
+  <section class="specs" id="specs">
+    <div class="section-inner">
+      <div class="specs-layout">
+        <div>
+          <div class="section-label reveal">Технічні характеристики</div>
+          <h2 class="section-title reveal">Серце<br/><em>нового покоління</em></h2>
+          <p class="section-desc reveal" style="margin-bottom:40px">Кастомний чіп AMD, розроблений спеціально для PS5, забезпечує продуктивність, яка раніше була можлива тільки в дорогих ігрових ПК.</p>
+          <div class="specs-list">
+            <div class="spec-item reveal"><div class="spec-icon">🔧</div><div class="spec-info"><h4>CPU</h4><p>AMD Zen 2 · 8 ядер · 3.5 ГГц (змінна частота)</p></div></div>
+            <div class="spec-item reveal"><div class="spec-icon">🎨</div><div class="spec-info"><h4>GPU</h4><p>AMD RDNA 2 · 10.28 TFLOPS · 2.23 ГГц</p></div></div>
+            <div class="spec-item reveal"><div class="spec-icon">💿</div><div class="spec-info"><h4>SSD-накопичувач</h4><p>825 ГБ · 5.5 ГБ/с (стиснення до 9 ГБ/с)</p></div></div>
+            <div class="spec-item reveal"><div class="spec-icon">🧠</div><div class="spec-info"><h4>Оперативна пам'ять</h4><p>16 ГБ GDDR6 · 448 ГБ/с пропускна здатність</p></div></div>
+            <div class="spec-item reveal"><div class="spec-icon">📀</div><div class="spec-info"><h4>Дисковод</h4><p>Ultra HD Blu-ray · 4K UHD · 100 ГБ/диск</p></div></div>
+            <div class="spec-item reveal"><div class="spec-icon">📡</div><div class="spec-info"><h4>Підключення</h4><p>Wi-Fi 6 · Bluetooth 5.1 · USB-A · USB-C · HDMI 2.1</p></div></div>
+          </div>
+        </div>
+        <div class="specs-visual reveal">
+          <div class="specs-circle">
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+            <div class="specs-circle-inner">
+              10.28<small>TFLOPS</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GAMES ─── -->
+  <section class="games" id="games">
+    <div class="section-inner">
+      <div class="games-header">
+        <div>
+          <div class="section-label reveal">Каталог ігор</div>
+          <h2 class="section-title reveal">Топ ексклюзивів</h2>
+        </div>
+        <button class="btn-ghost reveal">Всі ігри →</button>
+      </div>
+      <div class="games-grid">
+        <div class="game-card reveal">
+          <div class="game-card-bg g1"></div>
+          <div class="game-icon">⚔️</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>God of War Ragnarök</h3>
+            <p>Пригоди · 2022</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g2"></div>
+          <div class="game-icon">🕷️</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>Marvel's Spider-Man 2</h3>
+            <p>Екшн · 2023</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g3"></div>
+          <div class="game-icon">🌋</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>Horizon Forbidden West</h3>
+            <p>RPG · 2022</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g4"></div>
+          <div class="game-icon">🔫</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Хіт</span>
+            <h3>Call of Duty: MW III</h3>
+            <p>Шутер · 2023</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g5"></div>
+          <div class="game-icon">🌿</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>Ghost of Tsushima</h3>
+            <p>Пригоди · 2024</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g6"></div>
+          <div class="game-icon">🐉</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Хіт</span>
+            <h3>Elden Ring</h3>
+            <p>Souls-like · 2022</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g7"></div>
+          <div class="game-icon">🔬</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>Returnal</h3>
+            <p>Roguelike · 2021</p>
+          </div>
+        </div>
+        <div class="game-card reveal">
+          <div class="game-card-bg g8"></div>
+          <div class="game-icon">🎭</div>
+          <div class="game-card-overlay">
+            <span class="game-tag">Ексклюзив</span>
+            <h3>Demon's Souls</h3>
+            <p>RPG · Ремейк</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTROLLER ─── -->
+  <section class="controller">
+    <div class="section-inner">
+      <div class="controller-layout">
+        <div>
+          <div class="section-label reveal">DualSense</div>
+          <h2 class="section-title reveal">Контролер<br/><em>нового рівня</em></h2>
+          <p class="section-desc reveal" style="margin-bottom:36px">DualSense — це перший в своєму роді контролер, що дозволяє буквально відчувати гру кінчиками пальців. Haptic-зворотний зв'язок та адаптивні тригери змінюють правила гри.</p>
+          <div class="feature-list">
+            <div class="feature-item reveal">
+              <div class="feature-num">01</div>
+              <div><h4>Haptic-зворотний зв'язок</h4><p>Відчуйте кожен постріл, удар, текстуру поверхні — технологія haptic передає вібрацію з ювелірною точністю, відповідно до подій у грі.</p></div>
+            </div>
+            <div class="feature-item reveal">
+              <div class="feature-num">02</div>
+              <div><h4>Адаптивні тригери</h4><p>L2 і R2 змінюють опір залежно від ситуації — натягуйте тятиву лука, відчувайте вагу зброї або тягу двигуна автомобіля.</p></div>
+            </div>
+            <div class="feature-item reveal">
+              <div class="feature-num">03</div>
+              <div><h4>Вбудований мікрофон</h4><p>Спілкуйтесь з командою без гарнітури завдяки вбудованому мікрофону з шумозаглушенням. Система автоматично фільтрує фоновий шум.</p></div>
+            </div>
+            <div class="feature-item reveal">
+              <div class="feature-num">04</div>
+              <div><h4>Акселерометр та гіроскоп</h4><p>Точні сенсори руху відкривають нові методи управління та дозволяють використовувати нахили й повороти контролера у грі.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="controller-visual reveal">
+          <div class="console-emoji">🕹️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PERFORMANCE ─── -->
+  <section class="performance">
+    <div class="section-inner">
+      <div class="perf-header">
+        <div class="section-label reveal">Потужність</div>
+        <h2 class="section-title reveal">Цифри говорять самі за себе</h2>
+        <p class="section-desc reveal">Кожна специфікація PS5 встановлює новий стандарт у консольному геймінгу.</p>
+      </div>
+      <div class="perf-grid">
+        <div class="perf-card reveal">
+          <div class="perf-num">120<span class="perf-unit">fps</span></div>
+          <div class="perf-label">Максимальна частота кадрів</div>
+        </div>
+        <div class="perf-card reveal">
+          <div class="perf-num">8<span class="perf-unit">K</span></div>
+          <div class="perf-label">Підтримка роздільної здатності</div>
+        </div>
+        <div class="perf-card reveal">
+          <div class="perf-num">5.5<span class="perf-unit">ГБ/с</span></div>
+          <div class="perf-label">Швидкість читання SSD</div>
+        </div>
+        <div class="perf-card reveal">
+          <div class="perf-num">825<span class="perf-unit">ГБ</span></div>
+          <div class="perf-label">Вбудований SSD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EDITIONS ─── -->
+  <section class="editions" id="editions">
+    <div class="section-inner">
+      <div class="editions-header">
+        <div class="section-label reveal">Моделі</div>
+        <h2 class="section-title reveal">Оберіть свій <em>PlayStation 5</em></h2>
+        <p class="section-desc reveal" style="margin:16px auto 0">Три варіанти — одна мета: дати вам найкращий ігровий досвід.</p>
+      </div>
+      <div class="editions-grid">
+        <div class="edition-card reveal">
+          <div class="edition-visual">🎮</div>
+          <div class="edition-body">
+            <h3>PS5 Digital Edition</h3>
+            <p style="font-size:13px;color:var(--text-muted)">Без дисководу — тільки цифровий контент</p>
+            <div class="price">₴21 999 <span>/ штука</span></div>
+            <ul class="edition-features">
+              <li>Custom SSD 825 ГБ</li>
+              <li>DualSense контролер у комплекті</li>
+              <li>Без дисководу Blu-ray</li>
+              <li>Підтримка 4K / 120fps</li>
+              <li>HDMI 2.1</li>
+            </ul>
+            <button class="btn-edition outline">Купити</button>
+          </div>
+        </div>
+        <div class="edition-card featured reveal">
+          <div class="edition-badge">Популярне</div>
+          <div class="edition-visual">🎮</div>
+          <div class="edition-body">
+            <h3>PS5 Standard Edition</h3>
+            <p style="font-size:13px;color:var(--text-muted)">Повний функціонал з дисководом</p>
+            <div class="price">₴26 999 <span>/ штука</span></div>
+            <ul class="edition-features">
+              <li>Custom SSD 825 ГБ</li>
+              <li>DualSense контролер у комплекті</li>
+              <li>Ultra HD Blu-ray дисковод</li>
+              <li>Підтримка 4K / 120fps / 8K</li>
+              <li>HDMI 2.1 + USB-C</li>
+            </ul>
+            <button class="btn-edition primary">Купити зараз</button>
+          </div>
+        </div>
+        <div class="edition-card reveal">
+          <div class="edition-visual">🏆</div>
+          <div class="edition-body">
+            <h3>PS5 Bundle</h3>
+            <p style="font-size:13px;color:var(--text-muted)">Консоль + 2 контролери + гра</p>
+            <div class="price">₴34 999 <span>/ набір</span></div>
+            <ul class="edition-features">
+              <li>Все з Standard Edition</li>
+              <li>2× DualSense контролери</li>
+              <li>1 гра на вибір</li>
+              <li>3 місяці PS Plus Premium</li>
+              <li>Фірмова сумка для транспортування</li>
+            </ul>
+            <button class="btn-edition outline">Купити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-label reveal">Відгуки</div>
+        <h2 class="section-title reveal">Що кажуть <em>гравці</em></h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">«PS5 — це просто космос. Завантаження ігор миттєве, графіка приголомшлива, а DualSense з адаптивними тригерами — це окремий рівень занурення. Не шкодую про покупку ні на секунду!»</p>
+          <div class="test-author">
+            <div class="test-avatar">О</div>
+            <div class="test-author-info"><strong>Олександр М.</strong><span>Гравець з 10+ років стажу</span></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">«Купила PS5 на день народження дитини — тепер вся сім'я грає разом. Ігри типу Astro's Playroom, що йшла в комплекті, просто вразили. Консоль варта кожної копійки.»</p>
+          <div class="test-author">
+            <div class="test-avatar">Т</div>
+            <div class="test-author-info"><strong>Тетяна К.</strong><span>Мама та казуальний гравець</span></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="stars">★★★★☆</div>
+          <p class="test-text">«Як стример можу сказати — PS5 дає чудову якість картинки для трансляцій. 4K HDR, стабільні 60fps у більшості ігор і тихий кулер — ідеально для тривалих стримів.»</p>
+          <div class="test-author">
+            <div class="test-avatar">Д</div>
+            <div class="test-author-info"><strong>Денис «DenPlay» В.</strong><span>Twitch стример · 50K підписників</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="faq" id="faq">
+    <div class="section-inner">
+      <div class="faq-header">
+        <div class="section-label reveal">FAQ</div>
+        <h2 class="section-title reveal">Часті <em>запитання</em></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Чи можна розширити пам'ять PS5? <span class="arrow">+</span></div>
+          <div class="faq-a">Так! PS5 має вбудований слот M.2 для NVMe SSD, який підтримує накопичувачі PCIe 4.0. Ви можете встановити SSD від 250 ГБ до 4 ТБ з мінімальною швидкістю 5500 МБ/с для найкращої продуктивності.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Чи підтримує PS5 ігри з PS4? <span class="arrow">+</span></div>
+          <div class="faq-a">Так, PS5 має зворотну сумісність майже з усіма іграми PS4. Більшість ігор отримають покращену продуктивність завдяки Game Boost — стабільніший фреймрейт і швидше завантаження. Деякі отримали безкоштовне оновлення до версії PS5.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Що таке PlayStation Plus і чи він обов'язковий? <span class="arrow">+</span></div>
+          <div class="faq-a">PS Plus — це підписка для онлайн-гри та щомісячних безкоштовних ігор. Вона обов'язкова для мультиплеєру в більшості ігор. Доступні три рівні: Essential, Extra (каталог 400+ ігор) і Premium (класика та хмарний стрімінг).</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Чи підтримує PS5 VR? <span class="arrow">+</span></div>
+          <div class="faq-a">Так! PlayStation VR2 — гарнітура нового покоління від Sony — підключається до PS5 через один USB-C кабель. Вона підтримує роздільну здатність 4K HDR, технологію eye tracking і haptic-зворотний зв'язок прямо в гарнітурі.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Скільки контролерів можна підключити одночасно? <span class="arrow">+</span></div>
+          <div class="faq-a">До PS5 можна підключити до 4 контролерів DualSense одночасно через Bluetooth. Також підтримується підключення через USB для зарядки та гри. Для мультиплеєру на одному екрані деякі ігри підтримують до 4 гравців.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-q" onclick="toggleFaq(this)">Яка гарантія на PlayStation 5? <span class="arrow">+</span></div>
+          <div class="faq-a">Офіційна гарантія від Sony становить 12 місяців. Авторизовані рітейлери в Україні можуть надавати розширену гарантію до 24 місяців. Гарантія покриває виробничі дефекти, але не механічні пошкодження.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA BANNER ─── -->
+  <section class="cta-banner">
+    <div class="section-inner">
+      <h2 class="reveal">Готовий зробити крок<br/>у <em style="color:var(--accent-blue)">нове покоління</em>?</h2>
+      <p class="reveal">Замовляй PS5 сьогодні та отримай безкоштовну доставку по всій Україні</p>
+      <div class="cta-btn-group reveal">
+        <button class="btn-primary">Замовити PS5</button>
+        <button class="btn-ghost">Переглянути аксесуари</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo"><span>PS</span>5</div>
+          <p>PlayStation 5 — консоль нового покоління від Sony Interactive Entertainment. Відчуй гру так, як ніколи раніше.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Продукти</h4>
+          <ul>
+            <li><a href="#">PS5 Standard</a></li>
+            <li><a href="#">PS5 Digital</a></li>
+            <li><a href="#">DualSense</a></li>
+            <li><a href="#">PlayStation VR2</a></li>
+            <li><a href="#">Аксесуари</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Підтримка</h4>
+          <ul>
+            <li><a href="#">Технічна підтримка</a></li>
+            <li><a href="#">Гарантія</a></li>
+            <li><a href="#">Ремонт</a></li>
+            <li><a href="#">Документація</a></li>
+            <li><a href="#">Контакти</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>PlayStation</h4>
+          <ul>
+            <li><a href="#">PS Plus</a></li>
+            <li><a href="#">PS Store</a></li>
+            <li><a href="#">Каталог ігор</a></li>
+            <li><a href="#">PlayStation Network</a></li>
+            <li><a href="#">Спільнота</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Sony Interactive Entertainment LLC. Всі права захищені. PlayStation та PS5 є товарними знаками Sony Interactive Entertainment.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" title="Twitter">𝕏</a>
+          <a class="social-link" href="#" title="Instagram">📸</a>
+          <a class="social-link" href="#" title="YouTube">▶</a>
+          <a class="social-link" href="#" title="Twitch">🎮</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    function toggleMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('open');
+    }
+
+    // FAQ accordion
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          // Stagger siblings
+          const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(e.target);
+          e.target.style.transitionDelay = (idx * 0.07) + 's';
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav active state on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 80;
+      sections.forEach(s => {
+        if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) {
+          document.querySelectorAll('.nav-links a').forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + s.id
+              ? 'var(--accent-blue)' : '';
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
